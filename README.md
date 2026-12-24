@@ -46,8 +46,11 @@ I read "create an HTTP GET method" as a Java method that sends GET requests, not
 
 ## AI tools used
 
-<!-- TODO before submitting: edit this so it matches exactly what you did. -->
-Claude Code (Claude Opus 5.6) generated the initial version of the project: code, tests and this README.
+I used Claude Code (Claude Opus 5.6). It generated the first version of the project, including the tests
+and this README. The core logic was then removed, and I wrote the service, the HTTP client methods and
+two tests again myself, using the first version as a reference. I also used Claude to prepare for the
+recording and to help me find mistakes while practicing. After the recording, I only removed the TODO
+comments and updated this README.
 
 ## Known limitations
 

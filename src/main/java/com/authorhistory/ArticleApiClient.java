@@ -29,23 +29,19 @@ public class ArticleApiClient {
     }
 
     public Page<ArticleUser> getUsers(String username, int page) {
-        // TODO 4a: GET /article_users with username and page
         String url = baseUrl + "/article_users?username=" + encode(username) + "&page=" + page;
         return get(url, new TypeReference<Page<ArticleUser>>() {
         });
     }
 
     public Page<Article> getArticles(String author, int page) {
-        // TODO 4b: GET /articles with author and page
         String url = baseUrl + "/articles?author=" + encode(author) + "&page=" + page;
         return get(url, new TypeReference<Page<Article>>() {
         });
     }
 
     private <T> T get(String url, TypeReference<T> type) {
-        // TODO 5: build the GET request with a timeout, send it, check for status 200, parse the JSON
         HttpRequest request = HttpRequest.newBuilder(URI.create(url)).timeout(TIMEOUT).GET().build();
-        // turn invalid JSON, IO errors and interrupts into ApiException
         try {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() != 200) {
@@ -63,7 +59,6 @@ public class ArticleApiClient {
     }
 
     private static String encode(String value) {
-        // TODO 4c: URL-encode the value as UTF-8
        return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 }

@@ -51,8 +51,6 @@ class AuthorHistoryServiceTest {
 
     @Test
     void putsAboutFirstAndReadsEveryPage() {
-        // TODO 6a: a user with an about text and 3 pages of articles
-        // check the order of the result and that 4 requests were sent
         user("bob", "\"Java dev\"");
         articles("bob", 1, 3, "{\"title\":\"A\"}");
         articles("bob", 2, 3, "{\"title\":\"B\"}");
@@ -64,8 +62,6 @@ class AuthorHistoryServiceTest {
 
     @Test
     void fallsBackToStoryTitleAndSkipsWhenBothAreMissing() {
-        // TODO 6b: one page with every title / story_title combination
-        // check the fallback and that empty records are skipped
         articles("bob", 1, 1,
                 "{\"title\":\"Title\",\"story_title\":\"ignored\"},"
                         + "{\"title\":null,\"story_title\":\"Story 1\"},"
